@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stand for Right</title>
+    <link rel="stylesheet" href="static/sfr.css">
+</head>
+<body>
+    <img src="static/icon.png" alt="Stand for Right" class="icon">
+    <p id="location" class="location curspoint" onclick="searchbylocation()">Andhra Pradesh</p>
+    <p id="loccon" class="location loccon curspoint" onclick="searchbylocation()">India</p>
+    <div class="reportcomposite">
+        <p class="hds help curspoint">HELP</p>
+        <p class="hds danger curspoint">DANGER</p>
+        <p class="hds support curspoint">SUPPORT</p>
+        <div id="home" class="state">
+            <div class="search">
+                <img src="static/searchicon.png" alt="" class="searchicon curspoint">
+                <input type="text" class="searchtext">
+                <img src="static/voicerecwhite.png" alt="" class="searchrec curspoint">
+            </div>
+            <img src="static/filter.png" alt="" class="filter curspoint">
+            <select name="" class="filterselect">
+                <option value="1">Type</option>
+                <option value="2">Year</option>
+            </select>
+            <div class="homemain">
+            </div>
+        </div>
+        <div class="case state" id="case">
+            <div class="casepiccor">
+                <img src="" alt="" class="casepic">
+            </div>
+            <p class="casetitle">icon</p>
+            <p class="casedate">hyderabad, 29/08/25</p>
+            <div class="caseinfo">
+                <p>
+                </p>
+            </div>
+            <img class="goback curspoint" src="static/goback.png" onclick="goback()">
+        </div>
+        <div class="dashboard state">
+            <p class="subtitle">Dashboard</p>
+
+            <div class="dbsub">
+
+                <!-- VISUAL BLOCK TEMPLATE — repeated 10 times -->
+                <div class="db-block">
+                    <div class="db-header" onclick="toggleVisual('v1')">
+                        Crime Trend Over Years
+                    </div>
+                    <div class="db-visual" id="v1"></div>
+                </div>
+
+                <div class="db-block">
+                    <div class="db-header" onclick="toggleVisual('v2')">
+                        Crime Distribution by Type
+                    </div>
+                    <div class="db-visual" id="v2"></div>
+                </div>
+
+                <div class="db-block">
+                    <div class="db-header" onclick="toggleVisual('v3')">
+                        Heatmap (Month vs Year)
+                    </div>
+                    <div class="db-visual" id="v3"></div>
+                </div>
+
+                <div class="db-block">
+                    <div class="db-header" onclick="toggleVisual('v4')">
+                        Top Cities With Highest Crimes
+                    </div>
+                    <div class="db-visual" id="v4"></div>
+                </div>
+
+                <div class="db-block">
+                    <div class="db-header" onclick="toggleVisual('v5')">
+                        Crime Increase / Decrease Analysis
+                    </div>
+                    <div class="db-visual" id="v5"></div>
+                </div>
+
+                <div class="db-block">
+                    <div class="db-header" onclick="toggleVisual('v6')">
+                        Crime Seasonality Pattern
+                    </div>
+                    <div class="db-visual" id="v6"></div>
+                </div>
+
+                <div class="db-block">
+                    <div class="db-header" onclick="toggleVisual('v7')">
+                        Crime Pie Chart (This Year)
+                    </div>
+                    <div class="db-visual" id="v7"></div>
+                </div>
+
+                <div class="db-block">
+                    <div class="db-header" onclick="toggleVisual('v8')">
+                        Word Cloud of Crime Descriptions
+                    </div>
+                    <div class="db-visual" id="v8"></div>
+                </div>
+
+                <div class="db-block">
+                    <div class="db-header" onclick="toggleVisual('v9')">
+                        Trend Comparison (Cybercrime vs Fraud vs Robbery)
+                    </div>
+                    <div class="db-visual" id="v9"></div>
+                </div>
+
+                <div class="db-block">
+                    <div class="db-header" onclick="toggleVisual('v10')">
+                        State-wise Crime Map Heat
+                    </div>
+                    <div class="db-visual" id="v10"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="assistant state">
+            <p class="subtitle">Assistant</p>
+            <div class="assistantchat">
+                </div>
+            <div class="chatbox">
+                <input type="text" class="chatsearch">
+                <div class="chatoptions">
+                    <p class="curspoint chatupload"><b>+</b></p>
+                    <p class="curspoint chatrighttypes">Duties</p>
+                    <p class="curspoint chatrighttypes">Rights</p>
+                    <p class="curspoint chatrighttypes">Principles</p>
+                    <p class="curspoint chatrighttypes">Peace</p>
+                    <img src="static/voicerec.png" alt="" class="chatrec">
+                    <img src="static/send.png" alt="" class="chatsend">
+                </div>
+            </div>
+        </div>
+        <div class="upload state">
+            <p class="subtitle">Post</p>
+            <div class="uploadimage curspoint">
+                <img src="static/photoupload.png" alt="" class="photoupload">
+                <input id="uploadmedia" type="file" name="media" accept="image/*,video/*" capture>
+                <label for="uploadmedia" class="upload-upload-btn"></label>
+            </div>
+            <input type="text" class="uploadtitle" placeholder="Title">
+            <input type="date" class="uploaddate curspoint">
+            <input type="text" class="uploadloc">
+            <div class="uploadnewsbox">
+                <textarea class="uploadnews"></textarea>
+                <img src="static/voicerec.png" alt="" class="chatrec uploadchatrec curspoint">
+                <img src="static/send.png" alt="" class="chatsend uploadchatsend curspoint">
+            </div>
+        </div>
+    </div>
+    <div class="report state">
+        <p class="subtitle">Report</p>
+        <div class="reportimage curspoint">
+            <img src="static/photoupload.png" alt="" class="photoreport">
+            <input id="reportmedia" type="file" name="media" accept="image/*,video/*" capture>
+            <label for="reportmedia" class="upload-btn"></label>
+        </div>
+        <img src="static/location.png" alt="" class="locationicon">
+        <input type="text" class="reportloc">
+        <div class="reporttypes">
+            <p class="reporttype curspoint">Homicide</p>
+            <p class="reporttype curspoint">Assault</p>
+            <p class="reporttype curspoint">Theft</p>
+            <p class="reporttype curspoint">Burglary</p>
+            <p class="reporttype curspoint">Arson</p>
+            <p class="reporttype curspoint">Kidnapping</p>
+            <p class="reporttype curspoint">Forgery</p>
+            <p class="reporttype curspoint">Fraud</p>
+            <p class="reporttype curspoint">Embezzlement</p>
+            <p class="reporttype curspoint">Trespassing</p>
+            <p class="reporttype curspoint">Conspiracy</p>
+            <p class="reporttype curspoint">Robbery</p>
+            <p class="reporttype curspoint">Cybercrime</p>
+            <p class="reporttype curspoint">Manslaughter</p>
+            <p class="reporttype curspoint">Vandalism</p>
+            <p class="reporttype curspoint">Bribery</p>
+            <p class="reporttype curspoint">Extortion</p>
+        </div>
+        <div class="reportnewsbox">
+            <textarea class="reportnews"></textarea>
+            <img src="static/voicerec.png" alt="" class="chatrec reportchatrec curspoint">
+            <img src="static/send.png" alt="" class="chatsend reportchatsend curspoint">
+        </div>
+    </div>
+    <nav>
+        <img src="static/home.png" alt="Home" class="curspoint navi" id="navhome" onclick="home()">
+        <img src="static/dashboardwhite.png" alt="Home" class="curspoint navi" id="navdashboard" onclick="dashboard()">
+        <img src="static/reportwhite.png" alt="Home" class="curspoint navi" id="navreport" onclick="report()">
+        <img src="static/assistantwhite.png" alt="Home" class="curspoint navi" id="navassistant" onclick="assistant()">
+        <img src="static/uploadwhite.png" alt="Home" class="curspoint navi" id="navupload" onclick="upload()">
+    </nav>
+    <p id="alert">PLEASE ENTER ALL FIELDS</p>
+    <script src="static/script.js"></script>
+</body>
+</html>
